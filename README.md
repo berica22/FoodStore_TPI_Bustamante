@@ -272,5 +272,8 @@ Estas credenciales corresponden al entorno de desarrollo y pueden modificarse po
 ## Funcionalidades principales
 
 ### Cliente
+### USUARIO
+
+Video; https://youtu.be/rYaNsxPv-g4
 
 
