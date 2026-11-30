@@ -1,0 +1,125 @@
+# Food Store – Frontend
+
+Aplicación web desarrollada con **React, TypeScript y Vite** para el sistema de gestión de pedidos de Food Store.
+
+El frontend permite a los usuarios registrarse, iniciar sesión, consultar el catálogo de productos, gestionar el carrito y realizar pedidos. También incluye un panel de administración para gestionar los recursos del negocio.
+
+## Tecnologías utilizadas
+
+- React
+- TypeScript
+- Vite
+- SCSS
+- React Router DOM
+- Axios
+- Zustand
+- TanStack Query
+- pnpm
+
+## Requisitos previos
+
+- Node.js 20.19 o superior.
+- pnpm 9 o superior.
+- Backend de Food Store en funcionamiento.
+
+## Instalación
+
+Ubicarse dentro de la carpeta `frontend`:
+
+```bash
+cd frontend
+```
+
+Instalar las dependencias:
+
+```bash
+pnpm install
+```
+
+## Configuración de variables de entorno
+
+Crear un archivo `.env` dentro de la carpeta `frontend`:
+
+```env
+VITE_API_URL=http://localhost:8000/api/v1
+```
+
+Esta variable indica la dirección base de la API del backend.
+
+## Ejecución
+
+Iniciar el servidor de desarrollo:
+
+```bash
+pnpm dev
+```
+
+La aplicación estará disponible en:
+
+http://localhost:5173
+
+## Compilación
+
+Para verificar los tipos y generar la versión de producción:
+
+```bash
+pnpm build
+```
+
+## Funcionalidades
+
+### Cliente
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Visualización del catálogo.
+- Búsqueda y consulta de productos.
+- Carrito de compras persistente.
+- Confirmación de pedidos.
+- Consulta de pedidos realizados.
+- Cancelación de pedidos pendientes.
+
+### Administrador
+
+- Acceso mediante rol administrador.
+- Gestión de categorías.
+- Gestión de productos.
+- Administración del stock.
+- Consulta y gestión de pedidos.
+- Gestión de usuarios.
+
+## Estructura general
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── features/
+│   ├── routes/
+│   ├── shared/
+│   ├── store/
+│   ├── types/
+│   ├── App.tsx
+│   └── main.tsx
+├── .env
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Comunicación con el backend
+
+El frontend consume los servicios REST del backend mediante Axios.
+
+La comunicación utiliza cookies con credenciales para mantener la sesión del usuario. Las rutas privadas se protegen según el rol correspondiente.
+
+**API base:** `http://localhost:8000/api/v1`
+
+**Documentación de la API:** `http://localhost:8000/docs`
+
+## Consideraciones
+
+El backend debe estar iniciado para utilizar las funcionalidades que requieren acceso a la API.
+
+La carpeta `node_modules` se genera durante la instalación de dependencias y no debe incluirse en la entrega del proyecto.7

@@ -1,0 +1,7 @@
+Food Store - imágenes ilustrativas de productos.
+
+Copiar los 9 archivos JPG en:
+frontend/public/images/products/
+
+En el código usar rutas como:
+/images/products/classic_burger.jpg

@@ -1,0 +1,180 @@
+# Food Store – Backend
+
+API REST desarrollada con **Python, FastAPI y SQLModel** para el sistema de gestión de pedidos de Food Store.
+
+El backend centraliza la lógica de negocio, administra los usuarios, categorías, productos y pedidos, y se encarga de la persistencia de los datos.
+
+## Tecnologías utilizadas
+
+- Python
+- FastAPI
+- SQLModel
+- SQLAlchemy
+- SQLite para el entorno de desarrollo local.
+- Pydantic
+- JWT
+- Cookies HttpOnly
+- Uvicorn
+
+## Requisitos previos
+
+- Python 3.11 o superior, compatible con las dependencias del proyecto.
+- pip.
+- Entorno virtual de Python.
+
+## Instalación
+
+Ubicarse dentro de la carpeta `backend`:
+
+```bash
+cd backend
+```
+
+Crear el entorno virtual:
+
+```bash
+python -m venv .venv
+```
+
+Activar el entorno virtual en Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Configuración de variables de entorno
+
+Crear un archivo `.env` dentro de la carpeta `backend`:
+
+```env
+DATABASE_URL=sqlite:///./foodstore.db
+SECRET_KEY=CAMBIAR-POR-UNA-CLAVE-ALEATORIA-DE-AL-MENOS-32-CARACTERES
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+FRONTEND_ORIGIN=http://localhost:5173
+COOKIE_SECURE=false
+```
+
+Las variables permiten configurar la conexión a la base de datos, la firma de los tokens y la comunicación con el frontend.
+
+## Inicialización de la base de datos
+
+Ejecutar el proceso de inicialización y carga de datos:
+
+```bash
+python -m app.db.seed
+```
+
+El seed genera los datos iniciales necesarios para trabajar con el sistema, incluyendo el usuario administrador, categorías y productos.
+
+**Usuario administrador inicial:**
+
+- Usuario: `admin`
+- Contraseña: `Admin1234!`
+
+Se recomienda modificar las credenciales y la clave secreta para un entorno real.
+
+## Ejecución del servidor
+
+Iniciar FastAPI con Uvicorn:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+El backend estará disponible en:
+
+http://localhost:8000
+
+## Documentación de la API
+
+FastAPI proporciona documentación interactiva:
+
+- Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
+
+## Verificación del servicio
+
+Endpoint de salud:
+
+```http
+GET http://localhost:8000/health
+```
+
+Respuesta esperada:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+## Organización del backend
+
+```text
+backend/
+├── app/
+│   ├── core/
+│   ├── db/
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── usuarios/
+│   │   ├── categorias/
+│   │   ├── productos/
+│   │   └── pedidos/
+│   └── main.py
+├── .env
+├── requirements.txt
+└── foodstore.db
+```
+
+## Funcionalidades principales
+
+### Autenticación y usuarios
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Autenticación mediante JWT en cookie HttpOnly.
+- Control de acceso por roles.
+- Activación y desactivación de usuarios.
+
+### Categorías y productos
+
+- Alta, consulta, modificación y baja lógica de categorías.
+- Alta, consulta, modificación y baja lógica de productos.
+- Gestión de disponibilidad y stock.
+- Consulta de productos mediante filtros.
+
+### Pedidos
+
+- Creación de pedidos.
+- Validación de productos y cantidades.
+- Descuento de stock al confirmar un pedido.
+- Consulta de pedidos.
+- Cancelación y restitución de stock.
+- Gestión de estados de los pedidos.
+
+## Arquitectura
+
+El proyecto está organizado por módulos y capas, separando responsabilidades:
+
+- **Routers:** reciben las solicitudes HTTP y generan las respuestas.
+- **Services:** implementan las reglas de negocio.
+- **Repositories:** encapsulan el acceso a los datos.
+- **Unit of Work:** administra las transacciones, confirmación y rollback.
+- **Schemas:** validan y estructuran los datos de entrada y salida.
+- **Models:** representan las entidades persistidas.
+
+## Consideraciones
+
+El frontend debe estar iniciado y configurado con la URL correcta para consumir la API.
+
+El archivo `.env` contiene configuración local y no debe compartirse públicamente.
+
+La base de datos local se conserva en `foodstore.db`. No eliminarla si se desea mantener los registros existentes.
